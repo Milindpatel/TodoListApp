@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Todo List</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/todos.css">
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
-    <script type="text/javascript" src="assets/js/lib/jquery-3.3.1.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/todos.css">
 </head>
 <body>
-    <div id="container">
-        <h1>To-Do List <i class="fa fa-plus"></i></h1>
-        <input type="text" placeholder="Add new Todo">
-        <ul>
-            <li><span><i class="fa fa-trash"></i></span> Go to Potions Class</li>
-            <li><span><i class="fa fa-trash"></i></span> Buy New Robes</li>
-            <li><span><i class="fa fa-trash"></i></span> Visit Hagrid</li>
-        </ul>
-    </div>
-    <script type="text/javascript" src="assets/js/todos.js"></script>
+    <main id="container">
+        <h1>
+            To-Do List
+            <button id="toggle-input" type="button" aria-label="Show or hide the new to-do box" aria-expanded="true" aria-controls="new-todo">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+            </button>
+        </h1>
+        <label class="visually-hidden" for="new-todo">New to-do</label>
+        <input id="new-todo" type="text" placeholder="Add new todo and press Enter" maxlength="200" autocomplete="off">
+        <ul id="todo-list"></ul>
+        <footer>
+            <span id="count" aria-live="polite"></span>
+            <button id="clear-completed" type="button" hidden>Clear completed</button>
+        </footer>
+    </main>
+    <script src="assets/js/todo-store.js"></script>
+    <script src="assets/js/todos.js"></script>
 </body>
 </html>
